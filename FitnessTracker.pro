@@ -2,7 +2,7 @@ QT       += core gui
 
 greaterThan(QT_MAJOR_VERSION, 4): QT += widgets
 
-CONFIG += c++11
+CONFIG += c++11 qtestlib
 
 # You can make your code fail to compile if it uses deprecated APIs.
 # In order to do so, uncomment the following line.
@@ -10,10 +10,12 @@ CONFIG += c++11
 
 SOURCES += \
     main.cpp \
-    fitnesstracker.cpp
+    fitnesstracker.cpp \
+    test_fitnesstracker.cpp
 
 HEADERS += \
-    fitnesstracker.h
+    fitnesstracker.h \
+    test_fitnesstracker.h
 
 FORMS += \
     fitnesstracker.ui
