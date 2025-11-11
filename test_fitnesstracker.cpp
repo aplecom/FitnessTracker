@@ -15,7 +15,7 @@ void TestFitnessTracker::testModelInitialization() {
     QCOMPARE(model->getUserName(), QString("Пользователь"));
 }
 
-void TestFitnessTracker::testAddSteps() {
+void TestFitnessTracker::testAddStepsBasic() {
     model->addSteps(1000);
     QCOMPARE(model->getSteps(), 1000);
     QCOMPARE(model->getDistance(), 0.75);

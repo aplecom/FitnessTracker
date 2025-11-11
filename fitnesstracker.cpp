@@ -1,5 +1,6 @@
 #include "fitnesstracker.h"
 #include "ui_fitnesstracker.h"
+#include "test_fitnessTracker.h"
 #include <QMessageBox>
 
 
@@ -32,11 +33,11 @@ void FitnessTrackerModel::calculateCalories() {
     calories = static_cast<int>(steps * 0.04);
 }
 
-QString FitnessTrackerModel:: getStatus() const{
-    return QString("Шаги %1\nДистанция: %2\nКаллории: %3")
-            .arg(steps)
-            .arg(distance)
-            .arg(calories);
+QString FitnessTrackerModel::getStatus() const {
+    return QString::fromUtf8("Шаги: %1\nДистанция: %2 км\nКалории: %3")
+        .arg(steps)
+        .arg(distance, 0, 'f', 2)
+        .arg(calories);
 }
 
 bool FitnessTrackerModel::isGoalAchieved(int goalSteps) const {
@@ -66,7 +67,29 @@ FitnessTracker::FitnessTracker(QWidget *parent)
     connect(ui->checkGoalButton, &QPushButton::clicked, this, &FitnessTracker::onCheckGoalClicked);
     connect(model, &FitnessTrackerModel::dataChanged, this, &FitnessTracker::updateDisplay);
 
+    connect(ui->testButton, &QPushButton::clicked, this, &FitnessTracker::onRunTestsClicked);
+
     updateDisplay();
+}
+
+void FitnessTracker::onRunTestsClicked() {
+    runAllTests();
+}
+
+// Метод запуска тестов
+void FitnessTracker::runAllTests() {
+    TestFitnessTracker tester;
+
+    // Запускаем тесты и получаем результат
+    int result = QTest::qExec(&tester);
+
+    // Показываем результат
+    if (result == 0) {
+        QMessageBox::information(this, "Тесты", "✅ Все тесты прошли успешно!");
+    } else {
+        QMessageBox::warning(this, "Тесты",
+            QString("❌ Тесты не прошли. Код ошибки: %1").arg(result));
+    }
 }
 
 FitnessTracker::~FitnessTracker()

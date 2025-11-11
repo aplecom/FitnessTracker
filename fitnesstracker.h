@@ -58,9 +58,12 @@ private slots:
     void onResetClicked();
     void onCheckGoalClicked();
     void updateDisplay();
+    void onRunTestsClicked();
 
 private:
     Ui::FitnessTracker *ui;
     FitnessTrackerModel* model;
+
+    void runAllTests();
 };
 #endif // FITNESSTRACKER_H

@@ -14,7 +14,7 @@ private slots:
 
     // Тесты для FitnessTrackerModel
     void testModelInitialization();
-    void testAddSteps();
+    void testAddStepsBasic();
     void testAddStepsNegative();
     void testReset();
     void testGetStatus();
@@ -22,7 +22,8 @@ private slots:
     void testSetUserName();
 
     // Data-driven тесты
-    void testAddSteps_data();
+    void testAddSteps_data(); // ← данные
+    void testAddSteps();  // ← тест с данными
 
 private:
     FitnessTrackerModel* model;
